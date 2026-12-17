@@ -17,8 +17,10 @@ ENTRY = (
 
 
 def main() -> None:
+    words = ENTRY.split()
     assert 1 <= len(ENTRY) <= 200, "entry length outside gate"
-    assert len(ENTRY.split()) <= 25, "entry over 25 words"
+    assert len(words) <= 25, "entry over 25 words"
+    assert "\n" not in ENTRY, "entry must stay one line"
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     target = output_dir / "entry.txt"
